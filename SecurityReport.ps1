@@ -5,19 +5,19 @@ $reportPath = "$HOME\Desktop\SecurityReport_$date.txt"
 "Security Report - $date" | Out-File $reportPath
 
 # Firewall section
-"Firewall" | Out-File $reportPath -Append
-Get-NetFirewallProfile | Select-Object Name, Enabled | Format-Table  | Out-File $reportPath -Append
+"`n=== Firewall ===" | Out-File $reportPath -Append
+Get-NetFirewallProfile | Select-Object Name, Enabled | Format-Table -AutoSize | Out-File $reportPath -Append
 
 # Defender section
-"Defender" | Out-File $reportPath -Append
-Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled | Format-Table | Out-File $reportPath -Append
+"=== Defender ===" | Out-File $reportPath -Append
+Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled | Format-Table -AutoSize | Out-File $reportPath -Append
 
 # Enabled users section
-"Enabled users" | Out-File $reportPath -Append
-Get-Localuser | Where-Object enabled -eq $true | Format-Table | Out-File $reportPath -Append
+"=== Enabled users ===" | Out-File $reportPath -Append
+Get-Localuser | Where-Object enabled -eq $true | Format-Table -AutoSize | Out-File $reportPath -Append
 
 # Administrator section
-"Administrators" | Out-File $reportPath -Append
-Get-LocalGroupMember Administrators | Format-Table | Out-File $reportPath -Append
+"=== Administrators ===" | Out-File $reportPath -Append
+Get-LocalGroupMember Administrators | Format-Table -AutoSize | Out-File $reportPath -Append
 
 Write-Host "Report saved to $reportPath"
