@@ -22,6 +22,8 @@ settings so problems are easy to spot.
 1. Download `SecurityReport.ps1`
 2. Allow local scripts to run (one time only):
    `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`
-3. Open PowerShell in the script's folder and run:
+3. Unblock the downloaded file (only for scripts you trust):
+   `Unblock-File .\SecurityReport.ps1`
+4. Open PowerShell in the script's folder and run:
    `.\SecurityReport.ps1`
-4. The report is saved to your Desktop as `SecurityReport_YYYY-MM-DD.txt`
+5. The report is saved to your Desktop as `SecurityReport_YYYY-MM-DD.txt`
