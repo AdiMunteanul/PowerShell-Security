@@ -1,0 +1,3 @@
+# Never upload reports, they contain real data from my PC
+*.txt
+*.csv
