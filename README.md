@@ -5,10 +5,12 @@ and saves a dated report.
 
 ## What it checks
 - Firewall status
-- (add the other 3 checks yourself)
+- Defender status
+- Active users
+- Active administrators
 
 ## How to run
-;)
+Download the file then run it.
 
 ## What I learned
-lalal
+The basic of scripting.
